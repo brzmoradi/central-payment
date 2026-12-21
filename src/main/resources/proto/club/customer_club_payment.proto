@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package ir.tamin.finance.payment.proto;
+
+option java_multiple_files = true;
+option java_package = "ir.tamin.finance.payment.proto.club";
+
+
+
+message CustomerClubPayment {
+  string correlation_id = 1;
+  string reference_id = 2;
+  string reference_date = 3;
+  string reference_doc = 4;
+  string system_code = 5;
+  string sub_system_code = 6;
+  string insurance_number = 7;
+  string branch_code = 8;
+  string first_name = 9;
+  string last_name = 10;
+  string national_code = 11;
+  string nationality = 12;
+  string account_number = 13;
+  int64 amount = 14;
+  int64 effective_persian_date = 15;
+  string bank_code = 16;
+  int32 payment_source = 17;
+
+  int64 calculate_start_persian_Date = 18;
+  int64 calculate_end_persian_Date = 19;
+
+  string loan_number = 20;
+  string installment_number = 21;
+  int32 application_type = 22;
+  string store_id = 23 ;
+  string store_name = 24 ;
+  string invoice_id = 25 ;
+  string invoice_date = 26;
+  int32 invoice_persian_date = 27;
+
+}

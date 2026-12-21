@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package ir.tamin.finance.payment.proto;
+
+option java_multiple_files = true;
+option java_package = "ir.tamin.finance.payment.proto.pension";
+
+message PensionPayment {
+  string correlation_id = 1;
+  string reference_id = 2;
+  string reference_date = 3;
+  string reference_doc = 4;
+  string system_code = 5;
+  string sub_system_code = 6;
+  string insurance_number = 7;
+  string branch_code = 8;
+  string first_name = 9;
+  string last_name = 10;
+  string national_code = 11;
+  string nationality = 12;
+  string account_number = 13;
+  int64 amount = 14;
+  int64 effective_persian_date = 15;
+  string bank_code = 16;
+  int32 payment_source = 17;
+
+  int64 calculate_start_persian_Date = 18;
+  int64 calculate_end_persian_Date = 19;
+
+  bool coworker = 20;
+  string pensioner_number = 21;
+  int64 postpone_payment_persian_month_date = 22;
+  string pension_confirm_user = 23;
+  string pension_Confirm_date = 24;
+  string financial_confirm_user = 25;
+  string financial_confirm_date = 26;
+  string branch_manager_confirm_user = 27;
+  string branch_manager_confirm_date = 28;
+
+
+}

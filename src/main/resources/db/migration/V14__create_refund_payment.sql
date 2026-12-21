@@ -1,0 +1,8 @@
+CREATE TABLE TB_REFUND_PAYMENT
+(
+    payment_id  NUMBER(38, 0) NOT NULL,
+    refund_type VARCHAR2(50),
+    ssn         VARCHAR2(100),
+    CONSTRAINT PK_TB_REFUND_PAYMENT_ID PRIMARY KEY (payment_id),
+    constraint FK_TB_REFUND_PAYMENT__PAYMENT_ID FOREIGN KEY (payment_id) REFERENCES TB_PAYMENT (id)
+);

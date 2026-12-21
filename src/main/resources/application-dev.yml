@@ -1,0 +1,43 @@
+
+spring:
+  datasource:
+     url: jdbc:oracle:thin:@//db3rh:1521/setadidevdb.tamin.org
+     username: paymentcore
+     password: paymentcore
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    defer-datasource-initialization: false
+    open-in-view: false
+    show-sql: true
+
+  flyway:
+#    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    schemas: PAYMENTCORE
+    default-schema: PAYMENTCORE
+
+  kafka:
+    bootstrap-servers: localhost:9093
+
+user:
+  base: http://account-test.tamin.ir:9091/portal/api/v2.0/users/{nationalCode}/info
+
+origins: http://172.16.15.43:4201/,http://172.16.15.43:4200/,http://172.16.15.78
+
+
+oauth2:
+  jwks-uri: http://account-test.tamin.ir:9090/auth/.well-known/jwks.json
+
+oauth:
+  token_endpoint: http://account-test.tamin.ir:9090/auth/server/token
+  audience_uri: http://172.16.15.66:8080/sds
+  client_id: 27295837720a55045d706a5584387337
+  client_secret: 0d8333216a17890b043d187d1b6c23136a7b538c44305e79470c20691c73760d
+
+
+
+server:
+  port: 8009

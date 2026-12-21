@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package ir.tamin.finance.payment.proto.club;
+
+option java_multiple_files = true;
+option java_package = "ir.tamin.finance.payment.proto.club";
+
+import "payment_status.proto";
+
+message ClubPaymentReply {
+
+  string reference_id = 1;
+
+  int64 payment_id = 2;
+
+  ir.tamin.finance.payment.proto.PaymentStatus status = 3;
+
+  string message = 4;
+}

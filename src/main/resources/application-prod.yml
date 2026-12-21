@@ -1,0 +1,24 @@
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    defer-datasource-initialization: false
+    open-in-view: false
+    show-sql: false
+
+  flyway:
+    enabled: false
+
+
+user:
+  base: https://me.tamin.ir/api/v2.0/users/{nationalCode}/info
+
+oauth2:
+  jwks-uri: https://account.tamin.ir/auth/.well-known/jwks.json
+
+oauth:
+  token_endpoint: https://account.tamin.ir/auth/server/token
+  audience_uri: https://www.neocpay.tamin.ir
+  client_id: 6f7e5764267d643568006d426a241738
+  client_secret: 1a435d343e1c727e3b4f5977067f0c56760c702361786d1c66750e3e03432972

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package ir.tamin.finance.payment.proto;
+
+option java_multiple_files = true;
+option java_package = "ir.tamin.finance.payment.proto.pension";
+
+message PensionPaymentReply {
+  string reference_id = 1;
+  int64 payment_id = 2;
+  int32 status = 3;
+  string message = 4;
+}

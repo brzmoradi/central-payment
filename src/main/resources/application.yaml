@@ -1,0 +1,105 @@
+spring:
+  application:
+    name: central payments
+  profiles:
+    active: dev
+
+  flyway:
+    enabled: false
+
+  datasource:
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    url: ${DB_JDBC_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  Kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  max-http-request-header-size: 50MB
+
+paged:
+  max-limit: 100
+  default-limit: 10
+
+
+central-pyment:
+          Kafka:
+            topics:
+
+              PENSION:
+                 RECEIVED: pension-receive-replay-topic
+                 GL_VERIFIED: gl-verification-topic
+                 PAID: pension-paid-topic
+                 REJECT: pension-reject-topic
+
+              CUSTOMER_CLUB:
+                 RECEIVED: customer-club-receive-replay-topic
+                 GL_VERIFIED: gl-verification-topic
+                 PAID: customer-club-paid-topic
+                 REJECT: customer-club-reject-topic
+
+              SALARY:
+                 RECEIVED: salary-receive-replay-topic
+                 GL_VERIFIED: gl-verification-topic
+                 PAID: salary-paid-topic
+                 REJECT: salary-reject-topic
+
+bank:
+  refah:
+    token:
+      url: https://authentication.tamin.ir/api/acl/authenticate
+      username: Tamin_Acc
+      password: 123
+      software-client-id: 6
+      software-client-secret: /f6Vrtlo+ERV1wGGclavNOO3+qVecV97HpYmVjgpNIR9pE9H0FPA1DQPKTVJzSXDG/C44i7eUkKsxvXc8J+36g==
+
+
+origins: ${ORIGINS}
+
+kind: Application
+
+
+
+kafka:
+  topics:
+    internal-system-topic: returned-payments-internal-system
+    origin-system-topic: returned-payments-origin-system
+
+
+logging:
+  level:
+    root: info
+
+
+
+path:
+  customer-club: ${central-payment.version}/customer-club
+  pension: ${central-payment.version}/pension
+
+
+central-payment:
+  version: v1
+
+
+return-payment:
+  received-payments:
+    fetch-size: 1000

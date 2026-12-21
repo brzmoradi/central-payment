@@ -1,0 +1,25 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+      when: never
+    - if: '$CI_COMMIT_TAG =~ $DO_VALID_TAG_REGEX'
+      when: always
+    - when: never
+
+variables:
+  DO_PROJECT_NAME: "centrtal-payment-spring"
+  DO_PROJ_FOLDER: "CMDSCoreServices"  
+  INFRA_DEV_REPO_URL: "https://$DO_CITAMIN_USER:$DO_CITAMIN_TOKEN@$DO_CD_DEV_URL"
+  INFRA_PROD_REPO_URL: "https://$DO_CITAMIN_USER:$DO_CITAMIN_TOKEN@$DO_CD_PROD_URL"
+  INFRA_DEV_BRANCH: "$DO_CD_DEV_BRANCH"
+  INFRA_PROD_BRANCH: "$DO_CD_PROD_BRANCH"
+# ================
+# INCLUDE PIPELINE
+# ================
+include:
+  - project: "DevOps/ci/SpringBoot/springboot3-suffix"
+    ref: "develop"
+    file: ".gitlab-ci.yml"
+######
